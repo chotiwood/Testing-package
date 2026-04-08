@@ -1,0 +1,27 @@
+{
+  "name": "@zxc-tess/design-tokens",
+  "version": "1.0.0",
+  "description": "Multi-tenant design tokens for the ASD design system",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/base.json",
+  "exports": {
+    "./dist/*": "./dist/*",
+    "./dist/base.json": "./dist/base.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["design-tokens", "design-system", "multi-tenant", "theming"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/asd-monorepo.git",
+    "directory": "packages/design-tokens"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "color": {
+    "primary": "#E53935",
+    "secondary": "#C62828"
+  },
+  "font": {
+    "family": {
+      "primary": "'Inter', system-ui, sans-serif"
+    }
+  }
+}

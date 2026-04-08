@@ -1,0 +1,51 @@
+{
+  "name": "zxc-tess-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "build:tokens": "yarn workspace @zxc-tess/design-tokens build && node scripts/copy-flutter-assets.js",
+    "build:theme-engine": "yarn workspace @zxc-tess/theme-engine-web build",
+    "build:ui-react": "yarn workspace @zxc-tess/ui-react build",
+    "build:ui-vue": "yarn workspace @zxc-tess/ui-vue build",
+    "dev": "turbo run dev",
+    "dev:react": "yarn workspace web-react dev",
+    "dev:vue": "yarn workspace web-vue dev",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,vue,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,vue,json,md}\"",
+    "copy:flutter-assets": "node scripts/copy-flutter-assets.js",
+    "publish:tokens": "yarn workspace @zxc-tess/design-tokens npm publish --access public",
+    "publish:theme-engine": "yarn workspace @zxc-tess/theme-engine-web npm publish --access public",
+    "publish:react": "yarn workspace @zxc-tess/ui-react npm publish --access public",
+    "publish:vue": "yarn workspace @zxc-tess/ui-vue npm publish --access public",
+    "publish:all": "turbo run build && yarn publish:tokens && yarn publish:theme-engine && yarn publish:react && yarn publish:vue",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "turbo run build && changeset publish",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.2.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write"
+    ],
+    "*.vue": [
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  }
+}

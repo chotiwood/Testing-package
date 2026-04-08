@@ -1,0 +1,11 @@
+{
+  "color": {
+    "primary": "#1565C0",
+    "secondary": "#0D47A1"
+  },
+  "font": {
+    "family": {
+      "primary": "'Roboto', system-ui, sans-serif"
+    }
+  }
+}

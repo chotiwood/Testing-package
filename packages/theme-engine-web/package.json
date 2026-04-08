@@ -1,0 +1,39 @@
+{
+  "name": "@zxc-tess/theme-engine-web",
+  "version": "1.0.0",
+  "description": "Framework-agnostic theme engine for ASD design system (CSS custom properties)",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "keywords": ["theming", "css-variables", "design-system", "multi-tenant"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/asd-monorepo.git",
+    "directory": "packages/theme-engine-web"
+  }
+}
