@@ -1195,6 +1195,95 @@ Cross-Platform CI:
 
 ---
 
+---
+
+## Appendix: Shadcn-Style CLI for Selective Component Installation
+
+### The Problem
+
+The standard npm package approach (`npm install @zxc-tess/ui-react`) installs ALL components even if the consumer only needs Button. While tree-shaking removes unused code from production bundles, developers still see all components in autocomplete, and cannot modify component source code without forking the package.
+
+### The Shadcn Model
+
+Instead of importing from `node_modules`, a CLI copies component source code directly into the consumer's project. The consumer owns the code and can modify it freely.
+
+```
+# Traditional (npm package)
+npm install @zxc-tess/ui-react
+import { Button } from '@zxc-tess/ui-react';   # locked in node_modules
+
+# Shadcn-style (CLI copy)
+npx @zxc-tess/cli add button
+import { Button } from '@/components/ui/button';  # editable in your project
+```
+
+### Architecture
+
+```
+packages/cli/
+├── package.json                  ← Published as @zxc-tess/cli
+├── tsconfig.json
+├── src/
+│   ├── index.ts                  ← CLI entry (bin: asd-ui)
+│   ├── commands/
+│   │   ├── init.ts               ← Setup project config + base CSS
+│   │   ├── add.ts                ← Copy component into user's project
+│   │   ├── list.ts               ← List available components
+│   │   └── diff.ts               ← Show what changed since last add
+│   ├── registry.ts               ← Component metadata + file contents
+│   └── utils/
+│       ├── config.ts             ← Read/write components.json
+│       └── logger.ts             ← Colored console output
+└── registry/
+    ├── styles.css                ← Base component styles
+    ├── button.react.tsx
+    ├── button.vue.vue
+    ├── badge.react.tsx
+    ├── badge.vue.vue
+    ├── typography.react.tsx
+    ├── typography.vue.vue
+    ├── input.react.tsx
+    ├── input.vue.vue
+    ├── tooltip.react.tsx
+    └── tooltip.vue.vue
+```
+
+### User Flow
+
+```bash
+# 1. Init project
+npx @zxc-tess/cli init
+# → Creates components.json config
+# → Copies base styles.css
+
+# 2. Add only what you need
+npx @zxc-tess/cli add button badge
+# → Copies button.tsx + badge.tsx to src/components/ui/
+
+# 3. List available components
+npx @zxc-tess/cli list
+# → Shows all components and which are installed
+
+# 4. Check for updates
+npx @zxc-tess/cli diff button
+# → Shows diff between your version and latest
+```
+
+### Comparison: When to Use Which
+
+| Factor | npm Package (`@zxc-tess/ui-react`) | CLI (`@zxc-tess/cli add`) |
+|--------|-----------------------------------|--------------------------|
+| Speed to start | Faster (one install) | Slightly slower (init + add) |
+| Customization | Props/CSS only | Full source editing |
+| Updates | `npm update` (automatic) | `npx cli diff` (manual) |
+| Bundle size | Tree-shaking handles it | Only installed files exist |
+| Best for | Consuming as-is | Heavy customization needs |
+| Component count sweet spot | Any | 20+ components |
+
+**Both models can coexist.** The npm package serves consumers who want convenience; the CLI serves consumers who want control.
+
+---
+
 ### Real-World References (Public and Accessible)
 
 Since the Material Design repos I mentioned earlier may not be accessible, here are fully public references you can study:
